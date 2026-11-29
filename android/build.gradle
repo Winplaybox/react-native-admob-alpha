@@ -1,22 +1,53 @@
-apply plugin: 'com.android.library'
-
-android {
-    compileSdkVersion 27
-    buildToolsVersion "27.0.3"
-
-    defaultConfig {
-        minSdkVersion 16
-        targetSdkVersion 26
-    }
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+buildscript {
+    if (project == rootProject) {
+        repositories {
+            google()
+            mavenCentral()
+        }
+        dependencies {
+            classpath 'com.android.tools.build:gradle:8.7.3'
         }
     }
 }
 
+apply plugin: 'com.android.library'
+
+def safeExtGet(prop, fallback) {
+    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+    namespace "com.winplaybox.rnadmob"
+    compileSdk safeExtGet('compileSdkVersion', 35)
+
+    defaultConfig {
+        minSdk safeExtGet('minSdkVersion', 24)
+        targetSdk safeExtGet('targetSdkVersion', 35)
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+repositories {
+    mavenLocal()
+    maven {
+        url "$rootDir/../node_modules/react-native/android"
+    }
+    google()
+    mavenCentral()
+}
+
 dependencies {
-    implementation 'com.facebook.react:react-native:+'
-    implementation 'com.google.android.gms:play-services-ads:16.0.0'
+    implementation "com.facebook.react:react-android"
+    implementation "androidx.annotation:annotation:1.9.1"
+    // NOTE: 19.8.0 is the last play-services-ads release that still ships the legacy
+    // RewardedVideoAd / PublisherAdView APIs this module is written against.
+    implementation "com.google.android.gms:play-services-ads:${safeExtGet('playServicesAdsVersion', '19.8.0')}"
 }

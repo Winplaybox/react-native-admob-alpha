@@ -1,5 +1,8 @@
 # react-native-admob-alpha [![npm](https://img.shields.io/npm/v/react-native-admob-alpha.svg)](https://www.npmjs.com/package/react-native-admob-alpha)
 
+> **Status:** this package targets the legacy Google Mobile Ads APIs (`RewardedVideoAd`, `PublisherAdView`) and is pinned to `play-services-ads` 19.8.0, the last release that still ships them. For new projects use [`react-native-google-mobile-ads`](https://github.com/invertase/react-native-google-mobile-ads), which supports the current Google Mobile Ads SDK. Android build files were modernized in 2.0.0 (AGP 8, SDK 35, AndroidX); the ad code itself is unchanged.
+
+
 
 A react-native module for Google AdMob Banners, Interstitials, Rewarded Videos and also DFP Banners.
 
@@ -344,3 +347,10 @@ Unfortunately, events are not consistent across iOS and Android. To have one uni
 ## TODO
 
 - [ ] Support [Ad Targeting](https://developers.google.com/admob/ios/targeting)
+
+## Changelog
+
+### 2.0.0
+- Android: AGP 8, SDK 35, namespace set, AndroidX annotations, removed `createJSModules`, `jcenter()` removed.
+- `play-services-ads` pinned to 19.8.0 (overridable via `playServicesAdsVersion`).
+- Dev tooling updated (ESLint 10 flat config, Prettier 3), CI, weekly Dependabot, npm publish workflow.

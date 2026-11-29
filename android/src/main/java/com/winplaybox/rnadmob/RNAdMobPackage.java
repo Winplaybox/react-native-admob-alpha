@@ -1,7 +1,6 @@
 package com.winplaybox.rnadmob;
 
 import com.facebook.react.ReactPackage;
-import com.facebook.react.bridge.JavaScriptModule;
 import com.facebook.react.bridge.NativeModule;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.uimanager.ViewManager;
@@ -19,11 +18,6 @@ public class RNAdMobPackage implements ReactPackage {
             new RNAdMobInterstitialAdModule(reactContext),
             new RNAdMobRewardedVideoAdModule(reactContext)
         );
-    }
-
-    // Deprecated from RN 0.47.0
-    public List<Class<? extends JavaScriptModule>> createJSModules() {
-        return Collections.emptyList();
     }
 
     @Override
