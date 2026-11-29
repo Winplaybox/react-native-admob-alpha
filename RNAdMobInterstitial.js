@@ -31,7 +31,6 @@ const addEventListener = (event, handler) => {
       remove: () => removeEventListener(event, handler),
     };
   } else {
-    // eslint-disable-next-line no-console
     console.warn(`Trying to subscribe to unknown event: "${event}"`);
     return {
       remove: () => {},
