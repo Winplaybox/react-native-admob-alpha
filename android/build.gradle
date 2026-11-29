@@ -46,7 +46,7 @@ repositories {
 
 dependencies {
     implementation "com.facebook.react:react-android"
-    implementation "androidx.annotation:annotation:1.9.1"
+    implementation "androidx.annotation:annotation:1.11.0"
     // NOTE: 19.8.0 is the last play-services-ads release that still ships the legacy
     // RewardedVideoAd / PublisherAdView APIs this module is written against.
     implementation "com.google.android.gms:play-services-ads:${safeExtGet('playServicesAdsVersion', '19.8.0')}"
